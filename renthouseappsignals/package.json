@@ -11,6 +11,7 @@
   "private": true,
   "dependencies": {
     "@angular/animations": "^19.1.0",
+    "@angular/cdk": "^19.2.19",
     "@angular/common": "^19.1.0",
     "@angular/compiler": "^19.1.0",
     "@angular/core": "^19.1.0",
@@ -18,16 +19,16 @@
     "@angular/platform-browser": "^19.1.0",
     "@angular/platform-browser-dynamic": "^19.1.0",
     "@angular/router": "^19.1.0",
-    "@angular/ssr": "^22.3.0",
     "@nestjs/common": "^12.6.3",
     "@nestjs/core": "^12.6.3",
     "@ng-icons/bootstrap-icons": "^33.2.1",
-    "@ng-icons/core": "^33.2.1",
+    "@ng-icons/core": "^30.4.0",
     "@ng-icons/heroicons": "^33.2.1",
     "@primeng/themes": "^21.0.4",
+    "@primeuix/themes": "^3.1.1",
     "bootstrap": "^5.3.8",
-    "ngx-toastr": "^20.0.5",
-    "primeng": "^21.1.6",
+    "ngx-toastr": "^19.1.0",
+    "primeng": "^19.1.4",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
     "zone.js": "~0.15.0"
@@ -36,6 +37,7 @@
     "@angular-devkit/build-angular": "^19.1.8",
     "@angular/cli": "^19.1.8",
     "@angular/compiler-cli": "^19.1.0",
+    "@angular/ssr": "~19.2.0",
     "@playwright/test": "^1.65.2",
     "@types/jasmine": "~5.1.0",
     "@types/jest": "^30.0.0",
@@ -50,3 +52,4 @@
     "typescript": "~5.7.2"
   }
 }
+
