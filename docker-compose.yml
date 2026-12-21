@@ -1,0 +1,68 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: rentahouse-postgres
+    environment:
+      POSTGRES_DB: nexthouserent_pg
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d nexthouserent_pg"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    restart: unless-stopped
+
+  backend:
+    build:
+      context: ./backend-pg-python
+      dockerfile: Dockerfile
+    container_name: rentahouse-backend-fastapi
+    ports:
+      - "3001:3001"
+    env_file:
+      - path: ./backend-pg-python/.env
+        required: false
+    environment:
+      ENVIRONMENT: production
+      PORT: "3001"
+      DATABASE_URL: postgresql+asyncpg://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/nexthouserent_pg
+      SYNC_DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:-postgres}@postgres:5432/nexthouserent_pg
+      CLIENT_URL: http://localhost:4200
+      FRONTEND_URL: http://localhost:4200
+      CORS_ORIGINS: http://localhost:4200
+    volumes:
+      - fastapi_uploads:/app/uploads
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:3001/health', timeout=3)"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    depends_on:
+      postgres:
+        condition: service_healthy
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./renthouseappsignals
+      dockerfile: Dockerfile
+      args:
+        API_BASE_URL: http://localhost:3001
+    container_name: rentahouse-frontend-angular18
+    ports:
+      - "4200:80"
+    environment:
+      NODE_ENV: production
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  pg_data:
+  fastapi_uploads:
